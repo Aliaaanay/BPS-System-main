@@ -1,0 +1,71 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║           🎯 GEMINI CODE ASSIST - QUICK SETUP (5 MENIT)                   ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+⚡ 5 LANGKAH CEPAT
+═══════════════════════════════════════════════════════════════════════════════
+
+1️⃣  BUAT PROJECT BARU
+    → https://console.cloud.google.com
+    → Select Project → New Project
+    → Nama: "Gemini Code Assist"
+    → CREATE
+    ✓ Copy Project ID Anda
+
+2️⃣  ENABLE API
+    → APIs & Services → Enable APIs and Services
+    → Search: "Cloud AI Companion"
+    → Klik ENABLE
+    ✓ Tunggu beberapa detik
+
+3️⃣  BUAT API KEY
+    → APIs & Services → Credentials
+    → Create Credentials → Service Account
+    → Nama: "gemini-code-assist"
+    → Create and Continue → Continue → Done
+    → Klik service account → Keys → Add Key
+    → JSON → Create
+    ✓ Download & save file JSON
+
+4️⃣  SETUP VS CODE
+    → Settings (Ctrl+,)
+    → Cari: cloudaicompanion.projectId
+    → Paste: Project ID dari step 1
+    → Cari: cloudaicompanion.apiKey
+    → Paste: Isi JSON file dari step 3
+    → Restart (Ctrl+Shift+P → Reload Window)
+
+5️⃣  LOGIN & PAKAI
+    → Ctrl+Shift+P
+    → "Cloud AI Companion: Sign in"
+    → Login dengan Google
+    → Test di file code: Ctrl+/ atau klik kanan code
+
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 YANG ANDA BUTUH DARI GOOGLE CLOUD
+═══════════════════════════════════════════════════════════════════════════════
+
+□ Project ID         (Contoh: gemini-code-assist-12345)
+□ JSON API Key File  (File .json dari step 3)
+□ Google Account     (Untuk login di VS Code)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🧪 TEST GEMINI BERFUNGSI
+═══════════════════════════════════════════════════════════════════════════════
+
+Buka file code (test.js):
+
+// Coba minta Gemini explain code
+const x = 5;  ← Select ini → Kanan → "Explain with Gemini"
+
+ATAU
+
+// Gemini akan auto-suggest
+function add(a, b) {  ← Gemini akan suggest function body
+
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ DONE! Gemini Code Assist siap dipakai!
+═══════════════════════════════════════════════════════════════════════════════

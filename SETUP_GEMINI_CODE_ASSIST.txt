@@ -1,0 +1,179 @@
+═══════════════════════════════════════════════════════════════════════════════
+            🚀 SETUP GEMINI CODE ASSIST - GOOGLE CLOUD PROJECT BARU
+═══════════════════════════════════════════════════════════════════════════════
+
+LANGKAH 1: BUAT GOOGLE CLOUD PROJECT BARU
+───────────────────────────────────────────────────────────────────────────────
+
+1. Buka: https://console.cloud.google.com
+
+2. Di bagian atas, klik dropdown "Select a Project"
+   
+3. Klik "NEW PROJECT"
+   
+4. Isi form:
+   - Project name: "Gemini Code Assist" (atau nama lain)
+   - Organization: (kosongkan jika tidak ada)
+   - Location: (default OK)
+   
+5. Klik "CREATE"
+   
+6. Tunggu ~1 menit, project akan dibuat
+   
+7. Di notifikasi yang muncul, klik "SELECT PROJECT"
+   ✓ Project baru sekarang active
+
+
+LANGKAH 2: ENABLE GEMINI CODE ASSIST API
+───────────────────────────────────────────────────────────────────────────────
+
+1. Di Google Cloud Console, cari: "APIs & Services"
+   Atau klik di menu sidebar: APIs & Services → Enabled APIs & services
+
+2. Klik "ENABLE APIS AND SERVICES"
+
+3. Cari: "Cloud AI Companion"
+   (Ini adalah API untuk Gemini Code Assist)
+
+4. Klik service tersebut, lalu klik "ENABLE"
+
+5. Tunggu hingga selesai (~30 detik)
+   ✓ API sudah enabled
+
+
+LANGKAH 3: CREATE SERVICE ACCOUNT & CREDENTIALS
+───────────────────────────────────────────────────────────────────────────────
+
+1. Di Google Cloud Console, buka:
+   "APIs & Services" → "Credentials"
+
+2. Klik "CREATE CREDENTIALS" → "Service Account"
+
+3. Isi form:
+   - Service account name: "gemini-code-assist"
+   - Service account ID: (auto-filled)
+   - Description: "For Gemini Code Assist in VS Code"
+   
+4. Klik "CREATE AND CONTINUE"
+
+5. Skip role assignment (bisa dikosongkan)
+   Klik "CONTINUE"
+
+6. Skip user access (kosongkan)
+   Klik "DONE"
+
+✓ Service account sudah dibuat
+
+
+LANGKAH 4: GENERATE API KEY
+───────────────────────────────────────────────────────────────────────────────
+
+1. Di halaman Credentials, lihat "Service Accounts"
+
+2. Klik service account yang baru dibuat: "gemini-code-assist"
+
+3. Buka tab "KEYS"
+
+4. Klik "ADD KEY" → "Create new key"
+
+5. Pilih type: "JSON"
+
+6. Klik "CREATE"
+   ✓ File JSON akan download otomatis
+   ✓ Simpan file ini di tempat aman!
+
+7. Buka file JSON, copy isi seluruhnya
+   (Anda akan butuh ini untuk step selanjutnya)
+
+
+LANGKAH 5: SETUP DI VS CODE
+───────────────────────────────────────────────────────────────────────────────
+
+1. Di VS Code, buka Extension marketplace
+   (Ctrl+Shift+X atau klik menu Extensions)
+
+2. Cari: "Google Cloud AI Companion"
+   
+3. Jika belum installed, klik "INSTALL"
+   Jika sudah, ke step 4
+
+4. Buka Settings VS Code
+   Ctrl+, (atau File → Preferences → Settings)
+
+5. Cari: "cloudaicompanion"
+
+6. Akan ada 2 setting penting:
+   a) cloudaicompanion.projectId
+      Masukkan: Project ID Anda (dari step 1)
+      Contoh: gemini-code-assist-12345
+      
+   b) cloudaicompanion.apiKey
+      Paste: JSON key yang Anda copy di step 4
+
+7. Restart VS Code
+   (Ctrl+Shift+P → "Developer: Reload Window")
+
+
+LANGKAH 6: LOGIN & ACTIVATE GEMINI
+───────────────────────────────────────────────────────────────────────────────
+
+1. Setelah restart, buka Command Palette
+   Ctrl+Shift+P
+
+2. Cari: "Cloud AI Companion: Sign in"
+   Atau: "Gemini: Activate"
+
+3. Ikuti proses login dengan Google Account Anda
+
+4. Setelah login, Gemini Code Assist akan:
+   ✓ Activate otomatis
+   ✓ Icon muncul di sidebar
+   ✓ Ready to use!
+
+
+LANGKAH 7: VERIFIKASI BERFUNGSI
+───────────────────────────────────────────────────────────────────────────────
+
+1. Buka atau buat file code (misal: test.js, test.py)
+
+2. Coba fitur Gemini:
+   - Highlight code → Klik kanan → "Explain with Gemini"
+   - Atau: Ctrl+Shift+P → "Gemini: Generate Code"
+   - Atau: Ketik comment // dengan Gemini akan suggest
+
+3. Jika muncul suggestion/response dari Gemini:
+   ✓✓✓ SELESAI! GEMINI SUDAH BERFUNGSI! ✓✓✓
+
+
+═══════════════════════════════════════════════════════════════════════════════
+⚠️  CATATAN PENTING
+═══════════════════════════════════════════════════════════════════════════════
+
+- Google Cloud Project baru mendapat FREE TIER credit
+- Gemini Code Assist free untuk student/development
+- Keep your API key SAFE (jangan share di public)
+- Kalau API key expire, buat yang baru di step 4
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🆘 JIKA ADA MASALAH
+═══════════════════════════════════════════════════════════════════════════════
+
+Error: "Project not found"
+→ Pastikan Project ID di VS Code benar (lihat di Google Cloud Console)
+
+Error: "Authentication failed"
+→ Restart VS Code atau delete cache:
+  %APPDATA%\Code\User\settings.json
+  (backup dulu sebelum delete)
+
+Error: "API not enabled"
+→ Kembali ke Step 2, pastikan API sudah ENABLE (bukan hanya created)
+
+Gemini tidak muncul di sidebar
+→ Buka Command Palette: "Cloud AI Companion: Sign in"
+
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ Selesai! Gemini Code Assist Anda sudah siap dipakai! 🎉
+═══════════════════════════════════════════════════════════════════════════════

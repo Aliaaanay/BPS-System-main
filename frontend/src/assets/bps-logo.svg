@@ -1,0 +1,13 @@
+<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
+  <!-- Triangle outline -->
+  <polygon points="100,30 170,220 30,220" fill="none" stroke="#0052CC" stroke-width="12" stroke-linejoin="round"/>
+  
+  <!-- Triangle center line -->
+  <line x1="100" y1="30" x2="100" y2="150" stroke="#0052CC" stroke-width="8" stroke-linecap="round"/>
+  
+  <!-- Center triangle -->
+  <polygon points="100,150 130,190 70,190" fill="#0052CC"/>
+  
+  <!-- Bottom curves -->
+  <path d="M 70 190 Q 100 210 130 190" stroke="#0052CC" stroke-width="8" fill="none" stroke-linecap="round"/>
+</svg>
